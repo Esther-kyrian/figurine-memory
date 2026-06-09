@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Figurine M Memory | Custom 3D Portraits</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- PayPal SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=test&currency=USD&components=buttons&enable-funding=venmo,paylater" data-sdk-integration-source="integrationbuilder"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fffcf8;
+      color: #2c241a;
+      scroll-behavior: smooth;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* buttons */
+    .btn-primary {
+      background: #c17b4c;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .btn-primary:hover {
+      background: #a55e34;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #c17b4c;
+      color: #c17b4c;
+      padding: 10px 24px;
+      font-weight: 600;
+      border-radius: 40px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: #c17b4c;
+      color: white;
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid #f0e4d8;
+      margin-bottom: 20px;
+    }
+    .logo h1 {
+      font-size: 1.7rem;
+      letter-spacing: -0.5px;
+      font-weight: 700;
+      color: #5a3a1f;
+    }
+    .logo span {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #b47c48;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #3a2a1c;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #c17b4c; }
+    .limited-badge {
+      background: #e0c8b0;
+      padding: 6px 14px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4f2f12;
+    }
+
+    /* hero section with carousel */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      margin: 40px 0 60px;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-badge {
+      background: #e7d9ce;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero-content h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #2c2116;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #5c4b38;
+      margin-bottom: 28px;
+      max-width: 90%;
+    }
+
+    /* CAROUSEL STYLES */
+    .carousel-container {
+      flex: 1;
+      background: #faf3ea;
+      border-radius: 48px;
+      padding: 20px;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .carousel {
+      position: relative;
+      width: 100%;
+      border-radius: 32px;
+      overflow: hidden;
+    }
+    .carousel-images {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      will-change: transform;
+    }
+    .carousel-images img {
+      width: 100%;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 28px;
+      aspect-ratio: 1 / 1;
+      background: #e7d9ce;
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,240,0.85);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 60px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      font-weight: bold;
+      color: #5a3a1f;
+      transition: 0.2s;
+      z-index: 2;
+      backdrop-filter: blur(4px);
+    }
+    .carousel-btn:hover {
+      background: #c17b4c;
+      color: white;
+    }
+    .btn-prev {
+      left: 12px;
+    }
+    .btn-next {
+      right: 12px;
+    }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #d4bea8;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .dot.active {
+      background: #c17b4c;
+      width: 24px;
+      border-radius: 20px;
+    }
+
+    /* info-grid */
+    .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      background: #fff8f2;
+      border-radius: 40px;
+      padding: 40px;
+      margin: 20px 0 40px;
+      align-items: center;
+    }
+    .info-text {
+      flex: 1.5;
+    }
+    .info-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    .info-text p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #4e3e2c;
+      margin-bottom: 24px;
+    }
+    .feature-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 40px 0;
+    }
+    .feature-card-item {
+      flex: 1;
+      background: #fff;
+      border-radius: 32px;
+      padding: 32px;
+      border: 1px solid #f0e2d6;
+      transition: all 0.2s;
+    }
+    
+    /* NEW CUSTOMER TESTIMONIALS WITH IMAGES SECTION */
+    .customer-showcase {
+      margin: 60px 0 50px;
+    }
+    .customer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin: 40px 0 30px;
+    }
+    .customer-card {
+      flex: 1;
+      min-width: 280px;
+      background: #ffffff;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+      border: 1px solid #f0e2d6;
+    }
+    .customer-card:hover {
+      transform: translateY(-8px);
+    }
+    .customer-image {
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+    }
+    .customer-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .customer-card:hover .customer-image img {
+      transform: scale(1.05);
+    }
+    .customer-content {
+      padding: 28px;
+    }
+    .customer-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #5a3a1f;
+      margin-bottom: 12px;
+    }
+    .customer-testimonial {
+      color: #4e3e2c;
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+    .customer-testimonial::before {
+      content: '"';
+      font-size: 1.5rem;
+      color: #c17b4c;
+      opacity: 0.5;
+    }
+    .customer-testimonial::after {
+      content: '"';
+      font-size: 1.5rem;
+      color: #c17b4c;
+      opacity: 0.5;
+      vertical-align: bottom;
+    }
+    .customer-rating {
+      color: #ffb83b;
+      letter-spacing: 2px;
+      margin-top: 12px;
+    }
+    
+    /* existing testimonials */
+    .testimonials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin: 40px 0;
+    }
+    .testimonial-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px;
+      flex: 1;
+      min-width: 240px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+      border: 1px solid #f0e2d6;
+      transition: transform 0.2s;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+    }
+    .testimonial-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #9b6a3c;
+    }
+    
+    /* product customizer */
+    .product-section {
+      background: #ffffffec;
+      border-radius: 48px;
+      padding: 32px 36px;
+      margin: 50px 0;
+      border: 1px solid #e2d4c8;
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+    select, input[type="number"], input[type="email"], input[type="text"] {
+      padding: 12px 16px;
+      border-radius: 60px;
+      border: 1px solid #d9cbbc;
+      background: #fffcf9;
+      font-family: inherit;
+      width: 100%;
+      max-width: 280px;
+    }
+    .upload-area {
+      border: 2px dashed #cbbca8;
+      border-radius: 28px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .upload-area:hover {
+      background: #faf5ef;
+    }
+    .features-list {
+      margin: 16px 0;
+      list-style: none;
+    }
+    .features-list li {
+      margin: 8px 0;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    /* PAYMENT SECTION */
+    .payment-section {
+      background: #fef9f4;
+      border-radius: 32px;
+      padding: 28px;
+      margin-top: 30px;
+      border: 1px solid #e8d9ce;
+    }
+    .payment-methods {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e8d9ce;
+    }
+    .payment-icon {
+      height: 35px;
+      width: auto;
+      object-fit: contain;
+    }
+    .paypal-buttons-container {
+      margin: 20px 0;
+      min-height: 150px;
+    }
+    .order-summary {
+      background: #f5ede5;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .order-summary p {
+      margin: 8px 0;
+    }
+    .price-breakdown {
+      font-weight: 600;
+      color: #5a3a1f;
+    }
+    /* TEXT & IMAGE SECTIONS */
+    .content-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin: 60px 0;
+      align-items: center;
+      background: #fffaf5;
+      border-radius: 48px;
+      padding: 40px;
+    }
+    .content-section.reverse {
+      flex-direction: row-reverse;
+    }
+    .content-text {
+      flex: 1;
+    }
+    .content-text h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #5a3a1f;
+    }
+    .content-text p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #4e3e2c;
+      margin-bottom: 20px;
+    }
+    .content-image {
+      flex: 1;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .content-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    /* FAQ */
+    .faq-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 30px 0 50px;
+    }
+    .faq-item {
+      background: #faf4ed;
+      border-radius: 28px;
+      padding: 18px 24px;
+      flex: 1 1 250px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .faq-item p {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .faq-answer {
+      display: none;
+      padding-top: 12px;
+      color: #6f5a44;
+      font-weight: normal;
+    }
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+    /* footer */
+    footer {
+      background: #dba159;
+      color: #e2cfbc;
+      border-radius: 32px 32px 0 0;
+      margin-top: 60px;
+      padding: 40px 0 30px;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .footer-col {
+      flex: 1;
+      min-width: 160px;
+    }
+    .footer-col a, .footer-col p {
+      color: #d4c2b0;
+      text-decoration: none;
+      margin: 6px 0;
+      display: block;
+    }
+    .payment-icons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .payment-icons img {
+      height: 30px;
+      width: auto;
+      background: white;
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+    .copyright {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.8rem;
+      border-top: 1px solid #4a3a2c;
+      padding-top: 24px;
+    }
+    @media (max-width: 800px) {
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .hero-content h2 {
+        font-size: 2.2rem;
+      }
+      .container {
+        padding: 0 18px;
+      }
+      .carousel-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 1.2rem;
+      }
+      .content-section {
+        padding: 24px;
+      }
+      .customer-image {
+        height: 220px;
+      }
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 20px;
+      background: #e29660;
+      color: #ffe6cf;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 500;
+      z-index: 999;
+      opacity: 0;
+      transition: 0.2s;
+      pointer-events: none;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 50px 0 20px 0;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60%;
+      height: 3px;
+      background: #d9b48b;
+    }
+    .customer-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .customer-info input {
+      flex: 1;
+      min-width: 180px;
+    }
+    .start-customizing-btn {
+      text-align: center;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+<div class="toast-msg" id="toastMsg">✓ Added to cart simulation</div>
+
+<div class="container">
+  <!-- header / navbar -->
+  <div class="navbar">
+    <div class="logo">
+      <h1>Figurine my memory</h1>
+      <div class="limited-badge">Limited Time: 20% OFF Applied Automatically</div>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">MemoPortrait</a>
+      <a href="#">AboutUs</a>
+      <a href="#">FAQ</a>
+      <a href="#">ContactUs</a>
+    </div>
+  </div>
+
+  <!-- Hero with carousel: images site1.webp, site2.webp, site3.webp -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Custom 3D Portraits</div>
+      <h2>Custom 3D Portraits <br>to Preserve Memories</h2>
+      <p>Personalized to Cherish Your Loved Ones</p>
+      <button class="btn-primary" id="heroStartBtn">Start Customizing →</button>
+    </div>
+    <div class="carousel-container">
+      <div class="carousel">
+        <div class="carousel-images" id="carouselImages">
+          <img src="site1.webp" alt="3D Portrait example 1" onerror="this.src='https://placehold.co/600x600/f7ede3/b57c48?text=Portrait+1'">
+          <img src="site2.webp" alt="3D Portrait example 2" onerror="this.src='https://placehold.co/600x600/f7ede3/b57c48?text=Portrait+2'">
+          <img src="site3.webp" alt="3D Portrait example 3" onerror="this.src='https://placehold.co/600x600/f7ede3/b57c48?text=Portrait+3'">
+        </div>
+        <button class="carousel-btn btn-prev" id="prevBtn">‹</button>
+        <button class="carousel-btn btn-next" id="nextBtn">›</button>
+      </div>
+      <div class="dots" id="dotsContainer"></div>
+    </div>
+  </div>
+
+  <!-- What is Memorify? section -->
+  <div class="info-grid">
+    <div class="info-text">
+      <h3>What is Memorify?</h3>
+      <p>Memorify is a <strong>custom 3D portrait</strong> that preserves the image of your loved one in a <strong>tangible, lasting way</strong>. It transforms a favorite photo into a <strong>detailed sculpture</strong>, letting you hold onto memories and keep them close.</p>
+      <button class="btn-outline" id="customNowBtn">Customize Yours Now</button>
+    </div>
+    <div style="flex:1; background:#f7efe7; border-radius: 32px; padding: 30px; text-align: center; font-size: 2rem; font-weight: 300;">🎭 handcrafted memories</div>
+  </div>
+
+  <!-- TEXT & IMAGE SECTIONS with site1.webp, site2.webp, site3.webp -->
+  <div class="content-section">
+    <div class="content-text">
+      <h3>📸 From Photo to Sculpture</h3>
+      <p>Every detail matters. Our skilled artists transform your cherished photograph into a breathtaking 3D portrait. Using state-of-the-art scanning and traditional craftsmanship, we capture the essence and personality of your loved one.</p>
+      <p>Whether it's a gentle smile, a favorite outfit, or a unique expression — we ensure every nuance is faithfully reproduced.</p>
+    </div>
+    <div class="content-image">
+      <img src="site1.webp" alt="3D Portrait Creation" onerror="this.src='https://placehold.co/600x500/f7ede3/b57c48?text=site1.webp'">
+    </div>
+  </div>
+
+  <div class="content-section reverse">
+    <div class="content-text">
+      <h3>🎨 Handcrafted with Care</h3>
+      <p>Each figurine is meticulously hand-finished by master artisans. From the initial digital sculpt to the final polishing, quality and care are at the heart of our process. We use premium, eco-friendly materials that stand the test of time.</p>
+      <p>Our team works closely with you, providing previews and adjustments to ensure your portrait exceeds expectations.</p>
+    </div>
+    <div class="content-image">
+      <img src="site2.webp" alt="Handcrafted Figurine" onerror="this.src='https://placehold.co/600x500/f7ede3/b57c48?text=site2.webp'">
+    </div>
+  </div>
+
+  <div class="content-section">
+    <div class="content-text">
+      <h3>💝 A Gift That Lasts Forever</h3>
+      <p>More than just a figurine, a Memorify portrait is a celebration of life. Perfect for honoring parents, grandparents, children, or beloved pets, this unique creation becomes a family heirloom passed down through years.</p>
+      <p>Each order includes a complimentary display base and a certificate of authenticity.</p>
+    </div>
+    <div class="content-image">
+      <img src="site3.webp" alt="Finished Portrait Display" onerror="this.src='https://placehold.co/600x500/f7ede3/b57c48?text=site3.webp'">
+    </div>
+  </div>
+
+  <!-- MemoBust & MemoFigurine row -->
+  <div class="feature-row">
+    <div class="feature-card-item">
+      <h2 style="margin-bottom: 12px;">MemoBust</h2>
+      <p>Upload a cherished photo, and we’ll transform it into a timeless, handcrafted 3D bust. Celebrate life’s precious moments with a heartfelt tribute like no other.</p>
+      <button class="btn-primary" style="margin-top: 20px;" id="bustBtn">Start Customizing →</button>
+    </div>
+    <div class="feature-card-item">
+      <h2 style="margin-bottom: 12px;">MemoFigurine</h2>
+      <p>Capture life’s precious moments in a lifelike 3D figurine, expertly crafted from your photos. This full-body tribute is the perfect way to preserve memories that matter most.</p>
+      <button class="btn-primary" style="margin-top: 20px;" id="figurineBtn">Customize Now →</button>
+    </div>
+  </div>
+
+  <!-- Product Customizer & Payment Section -->
+  <div class="product-section" id="customizerSection">
+    <h3 style="font-size: 1.8rem; margin-bottom: 8px;">Create your portrait</h3>
+    <p style="margin-bottom: 24px;">Select size, quantity & upload reference photo</p>
+    
+    <div class="form-group">
+      <label>Size</label>
+      <select id="sizeSelect">
+        <option value="Single Half-Body" data-price="89">Single Half-Body (2.4") - $89</option>
+        <option value="Standing Full-Body" data-price="149">Standing Full-Body (4.7") - $149</option>
+        <option value="Standing Duo-Figure" data-price="199">Standing Duo-Figure (4.7") - $199</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <label>Quantity</label>
+      <input type="number" id="quantityInput" value="1" min="1" max="10">
+    </div>
+
+    <div class="customer-info">
+      <input type="text" id="customerName" placeholder="Full name *" required>
+      <input type="email" id="customerEmail" placeholder="Email address *" required>
+    </div>
+
+    <ul class="features-list">
+      <li>✅ Even if your photo isn't perfect, our artists refine details by hand</li>
+      <li>✅ If there's any issue, we'll work with you to make it right</li>
+      <li>✅ Production time: ~12 business days · Limited capacity to ensure quality</li>
+      <li>✅ Complimentary display base included</li>
+    </ul>
+    
+    <div class="upload-area" id="uploadArea">
+      <span>📸 Upload an image (click or drag)</span>
+      <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+      <p id="fileNameDisplay" style="font-size: 0.8rem; margin-top: 8px; color:#a57248;">No file chosen</p>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary" id="orderSummary">
+      <strong>🛒 Order Summary</strong>
+      <p>Product: <span id="summaryProduct">Single Half-Body</span></p>
+      <p>Quantity: <span id="summaryQty">1</span></p>
+      <p>Subtotal: $<span id="summarySubtotal">89</span>.00</p>
+      <p class="price-breakdown">🎉 20% Discount: -$<span id="summaryDiscount">17.80</span></p>
+      <p class="price-breakdown" style="font-size: 1.2rem;">Total to pay: $<span id="summaryTotal">71.20</span></p>
+    </div>
+
+    <!-- PAYMENT SECTION with real PayPal, Visa, Mastercard logos -->
+    <div class="payment-section">
+      <div class="payment-methods">
+        <span style="font-weight: 600;">Secure payment via:</span>
+        <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_37x23.jpg" alt="PayPal" class="payment-icon" style="height: 35px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="payment-icon" style="height: 25px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="payment-icon" style="height: 25px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="American Express" class="payment-icon" style="height: 25px;">
+        <span>🔒 SSL Encrypted</span>
+      </div>
+      
+      <div id="paypal-button-container" class="paypal-buttons-container"></div>
+      <p style="font-size: 0.75rem; text-align: center; margin-top: 12px;">*20% discount automatically applied. Full refund if not satisfied.</p>
+    </div>
+  </div>
+
+  <!-- NEW SECTION: Happy Customer with Images fit.jpeg, fit1.jpeg, fit2.jpeg -->
+  <div class="customer-showcase">
+    <h3 class="section-title">Happy Customer</h3>
+    <div class="customer-grid">
+      <!-- Customer 1 - Theresa M. with fit.jpeg -->
+      <div class="customer-card">
+        <div class="customer-image">
+          <img src="fit.jpg" alt="Theresa M. with her Memorify portrait" onerror="this.src='https://placehold.co/400x300/f7ede3/b57c48?text=Theresa+M'">
+        </div>
+        <div class="customer-content">
+          <div class="customer-name">Theresa M.</div>
+          <div class="customer-testimonial">My children never got to meet their grandfather. But with the memobust, they can see him in a way that feels real and close.</div>
+          <div class="customer-rating">★★★★★</div>
+        </div>
+      </div>
+
+      <!-- Customer 2 - David T. with fit1.jpeg -->
+      <div class="customer-card">
+        <div class="customer-image">
+          <img src="fit1.jpg" alt="David T. with his Memorify portrait" onerror="this.src='https://placehold.co/400x300/f7ede3/b57c48?text=David+T'">
+        </div>
+        <div class="customer-content">
+          <div class="customer-name">David T.</div>
+          <div class="customer-testimonial">After losing my grandfather, I wanted to give my dad something meaningful to honor his memory. The product was perfect. It looked so lifelike and heartfelt. My dad was deeply moved...</div>
+          <div class="customer-rating">★★★★★</div>
+        </div>
+      </div>
+
+      <!-- Customer 3 - Karen M. with fit2.jpeg -->
+      <div class="customer-card">
+        <div class="customer-image">
+          <img src="fit3.jpg" alt="Karen M. with her Memorify portrait" onerror="this.src='https://placehold.co/400x300/f7ede3/b57c48?text=Karen+M'">
+        </div>
+        <div class="customer-content">
+          <div class="customer-name">Karen M.</div>
+          <div class="customer-testimonial">I love this product, it's incredibly valuable to me and my family</div>
+          <div class="customer-rating">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="start-customizing-btn">
+      <button class="btn-primary" id="bottomCustomizeBtn">Start Customizing →</button>
+    </div>
+  </div>
+
+  <!-- FAQ section -->
+  <div>
+    <h3 class="section-title">Frequently Asked Questions</h3>
+    <div class="faq-grid" id="faqContainer">
+      <div class="faq-item"><p>🐾 Can you make pet figurines? <span>▼</span></p><div class="faq-answer">Absolutely! We create beautiful pet figurines from your pet photos.</div></div>
+      <div class="faq-item"><p>👥 Can you create a figurine of two people together? <span>▼</span></p><div class="faq-answer">Yes, our Duo-Figure option perfectly captures couples or parent-child portraits.</div></div>
+      <div class="faq-item"><p>🪑 Can you create seated poses? <span>▼</span></p><div class="faq-answer">We support various poses; seated and custom requests are welcomed.</div></div>
+      <div class="faq-item"><p>🎩 Does the model include accessories? <span>▼</span></p><div class="faq-answer">Yes, our artists replicate accessories like glasses, hats, or jewelry.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><h4>Information</h4><a>Privacy Policy</a><a>Terms & Conditions</a><a>Shipping Policy</a><a>Refund Policy</a></div>
+      <div class="footer-col"><h4>Quick links</h4><a>About Us</a><a>Contact Us</a><a>FAQ</a><a>MemoPortrait</a></div>
+      <div class="footer-col"><h4>Email & Support</h4><p>📧 getmemorify@outlook.com</p><p>💬 Customer support 24/7</p></div>
+      <div class="footer-col"><h4>Payment methods</h4>
+        <div class="payment-icons">
+          <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_37x23.jpg" alt="PayPal">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026, Figurine M Memory — Memorify. Handcrafted portraits. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Carousel logic
+  const images = document.querySelectorAll('#carouselImages img');
+  const totalImages = images.length;
+  let currentIndex = 0;
+  const carouselInner = document.getElementById('carouselImages');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  function updateCarousel() {
+    carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+    document.querySelectorAll('.dot').forEach((dot, idx) => {
+      if (idx === currentIndex) dot.classList.add('active');
+      else dot.classList.remove('active');
+    });
+  }
+
+  function createDots() {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < totalImages; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === currentIndex) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        currentIndex = i;
+        updateCarousel();
+      });
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  prevBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+    updateCarousel();
+  });
+  nextBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % totalImages;
+    updateCarousel();
+  });
+  window.addEventListener('resize', () => updateCarousel());
+  createDots();
+  updateCarousel();
+
+  // Toast helper
+  const toast = document.getElementById('toastMsg');
+  function showMessage(msg, isError = false) {
+    toast.innerText = msg;
+    toast.style.opacity = '1';
+    if (isError) toast.style.background = '#c17b4c';
+    else toast.style.background = '#e29660';
+    setTimeout(() => { toast.style.opacity = '0'; toast.style.background = '#e29660'; }, 3000);
+  }
+
+  // Update order summary
+  function updateOrderSummary() {
+    const select = document.getElementById('sizeSelect');
+    const selectedOption = select.options[select.selectedIndex];
+    const basePrice = parseFloat(selectedOption.dataset.price);
+    const quantity = parseInt(document.getElementById('quantityInput').value) || 1;
+    const subtotal = basePrice * quantity;
+    const discount = subtotal * 0.2;
+    const total = subtotal - discount;
+    
+    document.getElementById('summaryProduct').innerText = selectedOption.value;
+    document.getElementById('summaryQty').innerText = quantity;
+    document.getElementById('summarySubtotal').innerText = subtotal.toFixed(2);
+    document.getElementById('summaryDiscount').innerText = discount.toFixed(2);
+    document.getElementById('summaryTotal').innerText = total.toFixed(2);
+    
+    return { subtotal, discount, total, productName: selectedOption.value, quantity };
+  }
+  
+  document.getElementById('sizeSelect').addEventListener('change', updateOrderSummary);
+  document.getElementById('quantityInput').addEventListener('input', updateOrderSummary);
+  updateOrderSummary();
+
+  // Scroll to customizer
+  const customizerDiv = document.getElementById('customizerSection');
+  function scrollToCustomizer() {
+    customizerDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.getElementById('heroStartBtn').addEventListener('click', scrollToCustomizer);
+  document.getElementById('customNowBtn').addEventListener('click', scrollToCustomizer);
+  document.getElementById('bustBtn').addEventListener('click', scrollToCustomizer);
+  document.getElementById('figurineBtn').addEventListener('click', scrollToCustomizer);
+  document.getElementById('bottomCustomizeBtn').addEventListener('click', scrollToCustomizer);
+
+  // Image upload
+  const uploadArea = document.getElementById('uploadArea');
+  const fileInput = document.getElementById('imageUpload');
+  const fileNameSpan = document.getElementById('fileNameDisplay');
+  uploadArea.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length) fileNameSpan.innerText = `📷 ${e.target.files[0].name}`;
+    else fileNameSpan.innerText = 'No file chosen';
+  });
+  uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.style.background = '#f2e7dd'; });
+  uploadArea.addEventListener('dragleave', () => { uploadArea.style.background = ''; });
+  uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.style.background = '';
+    if (e.dataTransfer.files.length) {
+      fileInput.files = e.dataTransfer.files;
+      fileNameSpan.innerText = `📷 ${e.dataTransfer.files[0].name}`;
+    }
+  });
+
+  // Validate order before payment
+  function validateOrder() {
+    const name = document.getElementById('customerName').value.trim();
+    const email = document.getElementById('customerEmail').value.trim();
+    const hasImage = fileInput.files.length > 0;
+    
+    if (!name) { showMessage("⚠️ Please enter your full name", true); return false; }
+    if (!email) { showMessage("⚠️ Please enter your email address", true); return false; }
+    if (!email.includes('@') || !email.includes('.')) { showMessage("⚠️ Please enter a valid email", true); return false; }
+    if (!hasImage) { showMessage("⚠️ Please upload a photo", true); return false; }
+    return true;
+  }
+
+  // PayPal Button Integration (Sandbox mode for testing)
+  function initPayPalButton() {
+    if (document.getElementById('paypal-button-container')) {
+      paypal.Buttons({
+        style: {
+          layout: 'vertical',
+          color: 'gold',
+          shape: 'rect',
+          label: 'paypal'
+        },
+        createOrder: function(data, actions) {
+          if (!validateOrder()) {
+            return actions.reject();
+          }
+          const summary = updateOrderSummary();
+          const totalAmount = summary.total;
+          return actions.order.create({
+            purchase_units: [{
+              description: `Memorify 3D Portrait - ${summary.productName} x${summary.quantity}`,
+              amount: {
+                value: totalAmount.toFixed(2),
+                currency_code: 'USD',
+                breakdown: {
+                  item_total: { value: totalAmount.toFixed(2), currency_code: 'USD' }
+                }
+              },
+              items: [{
+                name: `3D Portrait - ${summary.productName}`,
+                quantity: summary.quantity,
+                unit_amount: { value: (summary.total / summary.quantity).toFixed(2), currency_code: 'USD' }
+              }]
+            }]
+          });
+        },
+        onApprove: function(data, actions) {
+          return actions.order.capture().then(function(details) {
+            showMessage(`✅ Payment successful! Thank you ${details.payer.name.given_name}. We'll start crafting your portrait.`);
+            console.log('Order details:', details);
+            console.log('Customer:', document.getElementById('customerName').value);
+            console.log('Photo file:', fileInput.files[0]?.name);
+          });
+        },
+        onError: function(err) {
+          showMessage("❌ Payment error. Please try again or contact support.", true);
+          console.error('PayPal Error:', err);
+        }
+      }).render('#paypal-button-container');
+    }
+  }
+  
+  initPayPalButton();
+
+  // FAQ toggles
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('active');
+    });
+  });
+
+  // Navigation smooth
+  const navLinks = document.querySelectorAll('.nav-links a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const txt = link.innerText;
+      if (txt === 'FAQ') document.querySelector('.faq-grid').scrollIntoView({ behavior: 'smooth' });
+      else if (txt === 'ContactUs') document.querySelector('footer').scrollIntoView({ behavior: 'smooth' });
+      else if (txt === 'AboutUs') document.querySelector('.info-grid').scrollIntoView({ behavior: 'smooth' });
+      else if (txt === 'MemoPortrait') document.getElementById('customizerSection').scrollIntoView({ behavior: 'smooth' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => showMessage("✨ 20% OFF auto-applied! Complete your order with secure payment."), 800);
+  });
+</script>
+</body>
+</html>
